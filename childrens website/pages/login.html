@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | KidJoy Activity Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-page: #f4f7f6;
+            --bg-form: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --input-bg: #f8f9fa;
+            --input-border: #dfe6e9;
+            --accent-gold: #c6a35d; /* KidJoy Theme Color */
+            --transition: all 0.3s ease;
+            --divider-line: #dfe6e9;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #121212;
+            --bg-form: #1e1e1e;
+            --text-main: #f5f6fa;
+            --text-muted: #b2bec3;
+            --input-bg: #ff5733;
+            --input-border: #444;
+            --divider-line: #333;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .page-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Image Side --- */
+        .image-side1 {
+            flex: 1.1;
+            position: relative;
+            background: url('../plugins/images/image38.webp') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .image-content { position: relative; z-index: 2; max-width: 450px; }
+
+        .mission-text h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        .mission-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .impact-stats {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        /* --- Form Side --- */
+        .form-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            background: var(--bg-form);
+        }
+
+        .top-controls {
+            position: absolute;
+            top: 25px; right: 25px;
+            display: flex; gap: 12px;
+        }
+
+        .control-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .form-wrapper {
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+        }
+
+        /* KidJoy Logo Styling */
+        .logo {
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 800;
+        }
+        .logo a {
+            text-decoration: none;
+            color: var(--text-main);
+        }
+        .logo i { color: var(--accent-gold); margin-right: 8px; }
+        .logo span { color: var(--accent-gold); }
+
+        .form-header h2 { font-size: 28px; color: var(--text-main); margin-bottom: 10px; }
+        .form-header p { color: var(--text-muted); font-size: 15px; margin-bottom: 30px; }
+
+        /* Social Buttons */
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .s-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--input-border);
+            background: var(--bg-form);
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .s-btn:hover { background: var(--input-bg); }
+        .s-btn img { width: 18px; }
+
+        .divider {
+            margin: 25px 0;
+            position: relative;
+            border-bottom: 1px solid var(--divider-line);
+        }
+        .divider span {
+            position: relative;
+            top: 10px;
+            background: var(--bg-form);
+            padding: 0 15px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Inputs */
+        .input-group { text-align: left; margin-bottom: 20px; }
+        .input-group label { display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px; font-size: 14px; }
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--input-border);
+            background: var(--bg-form);
+            color: var(--text-main);
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .password-field { position: relative; }
+        .toggle-password {
+            position: absolute;
+            right: 15px; top: 50%; transform: translateY(-50%);
+            cursor: pointer; color: var(--text-muted);
+        }
+
+        .remember-me-container {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 25px; font-size: 14px; color: var(--text-muted);
+            text-align: left;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent-gold);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .forgot-link, .auth-link { color: var(--accent-gold); text-decoration: none; font-weight: 600; }
+
+        /* --- MOBILE RESPONSIVE LOGIC --- */
+        @media (max-width: 992px) {
+            .image-side1 { 
+                display: none; /* 1. Don't want to see image in mobile */
+            } 
+            
+            .form-side {
+                flex: 1;
+                padding: 60px 20px;
+            }
+
+            .social-links {
+                flex-direction: column; /* 2. Google Apple one by one (stacked) */
+            }
+
+            .s-btn {
+                width: 100%;
+            }
+        }
+
+        /* RTL Specifics */
+        [dir="rtl"] .top-controls { right: auto; left: 25px; }
+        [dir="rtl"] .input-group, [dir="rtl"] .remember-me-container { text-align: right; }
+        [dir="rtl"] .toggle-password { right: auto; left: 15px; }
+        /* Logo Brand Colors */
+.logo a {
+    text-decoration: none;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* This targets the 'Kid' part of the text */
+    color: #FF5733; 
+}
+
+.logo i {
+    /* Targets the FontAwesome shapes icon */
+    color: #9489E5; 
+}
+
+.logo span {
+    /* Targets the 'Joy' inside the span tag */
+    color: #D4AF37; 
+}
+
+/* Optional: Ensure the logo looks clean */
+.logo {
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+/* Centering and Styling the Brand Logo */
+.logo {
+    display: flex;             /* Enables centering logic */
+    justify-content: center;    /* Horizontally centers the logo */
+    align-items: center;        /* Vertically aligns icon and text */
+    margin-bottom: 25px;       /* Adds space below the logo */
+    width: 100%;               /* Ensures it takes full width for centering */
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    
+    /* Font Weight increase */
+    font-weight: 800;          /* "Extra Bold" for high emphasis */
+    font-size: 28px;           /* Slightly larger for a professional look */
+    
+    /* Branding Colors from Screenshot 2026-04-30 161952.png */
+    color: #FF5733;            /* Coral color for 'Kid' */
+}
+
+.logo i {
+    color: #9489E5;            /* Purple for the shape icon */
+    font-size: 1.2em;          /* Makes the icon scale with the text weight */
+}
+
+.logo span {
+    color: #D4AF37;            /* Golden Yellow for 'Joy' */
+    font-weight: 800;          /* Ensures both parts of the text are bold */
+}
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <!-- Image Side (Hidden on Mobile) -->
+        <section class="image-side1">
+            <div class="overlay"></div>
+            <div class="image-content">
+                <div class="mission-text">
+                    <h1>Welcome Back.</h1>
+                    <p>"Where every small step is a giant leap for your child's imagination."</p>
+                </div>
+                <div class="impact-stats">
+                    <span><strong>500+</strong> Happy Families</span><br>
+                    <span><strong>25+</strong> Weekly Classes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Side -->
+        <section class="form-side">
+            <div class="top-controls">
+                <button id="rtl-toggle" class="control-btn">RTL</button>
+                <button id="theme-toggle" class="control-btn"><i class="fas fa-moon"></i></button>
+            </div>
+
+            <div class="form-wrapper">
+                <div class="logo">
+                    <a href="home1.html">
+                        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                    </a>
+                </div>
+
+                <header class="form-header">
+                    <h2>Parent Login</h2>
+                    <p>Access your dashboard to manage enrollments and view progress.</p>
+                </header>
+
+                <!-- Social Links (Stacked on Mobile) -->
+                <div class="social-links">
+                    <button class="s-btn" onclick="window.location.href='https://accounts.google.com/signin'">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt=""> Google
+                    </button>
+                    <button class="s-btn" onclick="window.location.href='https://www.facebook.com/login'">
+                        <i class="fab fa-facebook" style="color: #1877F2;"></i> Facebook
+                    </button>
+                    <button class="s-btn" onclick="window.location.href='https://appleid.apple.com/auth/authorize'">
+                        <i class="fab fa-apple"></i> Apple
+                    </button>
+                </div>
+
+                <div class="divider"><span>or sign in with email</span></div>
+
+                <form>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="parent@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <label style="margin:0;">Password</label>
+                            <a href="#" class="forgot-link" style="font-size: 13px;">Forgot?</a>
+                        </div>
+                        <div class="password-field">
+                            <input type="password" id="login-pass" placeholder="Enter password" required>
+                            <i class="fas fa-eye toggle-password" data-target="login-pass"></i>
+                        </div>
+                    </div>
+
+                    <div class="remember-me-container">
+                        <input type="checkbox" id="remember">
+                        <label for="remember" style="cursor:pointer">Remember me for 30 days</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Sign In</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 25px; font-size: 14px;">
+                    New to KidJoy? <a href="sign up.html" class="auth-link">Sign Up</a>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('theme-toggle');
+        const html = document.getElementById('main-html');
+        
+        themeBtn.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            const isLight = current === 'light';
+            html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+            themeBtn.querySelector('i').className = isLight ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        // RTL Toggle
+        const rtlBtn = document.getElementById('rtl-toggle');
+        rtlBtn.addEventListener('click', () => {
+            const currentDir = html.getAttribute('dir');
+            html.setAttribute('dir', currentDir === 'ltr' ? 'rtl' : 'ltr');
+        });
+
+        // Password Visibility Logic
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    this.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

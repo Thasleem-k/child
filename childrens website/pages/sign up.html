@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | RescueHeart Animal Welfare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #f4f7f6;
+            --bg-form: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --input-bg: #f8f9fa;
+            --input-border: #dfe6e9;
+            --accent-gold: #c6a35d;
+            --transition: all 0.3s ease;
+            --divider-line: #dfe6e9;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #121212;
+            --bg-form: #1e1e1e;
+            --text-main: #f5f6fa;
+            --text-muted: #b2bec3;
+            --input-bg: #2d3436;
+            --input-border: #444;
+            --divider-line: #333;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .signup-container { display: flex; min-height: 100vh; }
+
+        /* Left Side Image */
+        .image-side {
+            flex: 1.1;
+            position: relative;
+            background: url('../plugins/images/image.webp') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .image-content { position: relative; z-index: 2; }
+        .image-content h1 { font-size: 42px; margin-bottom: 10px; color: #fff; }
+        .image-content p { font-size: 18px; opacity: 0.9; font-style: italic; }
+
+        /* Right Side Form */
+        .form-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            background: var(--bg-form);
+        }
+
+        .form-wrapper { width: 100%; max-width: 480px; text-align: center; }
+
+        /* BRANDED LOGO */
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 25px;
+            margin-left: 20px;
+        }
+
+        .logo-icon { font-size: 2.4rem; color: var(--accent-gold); }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+        
+        .brand-name { font-size: 1.6rem; font-weight: 800; margin: 0; color: var(--text-main); }
+        .brand-name span { color: var(--accent-gold); }
+        
+        .brand-tag { 
+            font-size: 0.7rem; 
+            margin: 0; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            color: var(--text-muted); 
+            font-weight: 700; 
+        }
+
+        /* UI Elements */
+        .top-controls { position: absolute; top: 25px; right: 25px; display: flex; gap: 12px; }
+        .control-btn { background: transparent; border: none; color: var(--text-main); cursor: pointer; font-weight: 600; font-size: 14px; opacity: 0.7; }
+
+        header h2 { font-size: 28px; margin-bottom: 5px; color: var(--text-main); }
+        header p { color: var(--text-muted); margin-bottom: 25px; }
+
+        /* Social Buttons */
+        .social-links { display: flex; gap: 10px; margin-bottom: 20px; }
+        
+        .s-btn {
+            flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--input-border);
+            background: var(--bg-form); color: var(--text-main); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;
+            transition: var(--transition);
+        }
+        .s-btn:hover { background: var(--input-bg); }
+
+        .divider { margin: 25px 0; position: relative; border-bottom: 1px solid var(--divider-line); }
+        .divider span { 
+            position: relative; 
+            top: 10px; 
+            background: var(--bg-form); 
+            padding: 0 15px; 
+            color: var(--text-muted); 
+            font-size: 13px; 
+        }
+
+        /* Input Grid */
+        .input-row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .input-group { flex: 1; text-align: left; margin-bottom: 15px; }
+        .input-group label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 14px; color: var(--text-main); }
+        .input-group input {
+            width: 100%; padding: 12px; border-radius: 8px;
+            border: 1px solid var(--input-border); background: var(--bg-form);
+            color: var(--text-main); box-sizing: border-box;
+        }
+
+        .password-wrapper { position: relative; }
+        .toggle-password { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted); }
+
+        .submit-btn {
+            width: 100%; padding: 15px; background: var(--accent-gold); border: none;
+            border-radius: 8px; color: white; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 10px;
+            transition: var(--transition);
+        }
+        .submit-btn:hover { opacity: 0.9; }
+
+        .auth-link { color: var(--accent-gold); text-decoration: none; font-weight: 600; }
+
+        /* --- UPDATED MOBILE RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .image-side { display: none; } /* Completely hide image on mobile */
+            
+            .form-side { 
+                padding: 60px 20px; 
+                min-height: 100vh;
+                background: var(--bg-form);
+            }
+
+            .social-links {
+                flex-direction: column; /* Stack buttons one by one line by line */
+            }
+
+            .s-btn {
+                width: 100%;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        /* RTL Specifics */
+        [dir="rtl"] .top-controls { right: auto; left: 25px; }
+        [dir="rtl"] .input-group { text-align: right; }
+        [dir="rtl"] .toggle-password { right: auto; left: 15px; }
+        [dir="rtl"] .logo-text { text-align: right; }
+        [dir="rtl"] .logo-wrap { margin-left: 0; margin-right: 20px; }
+        /* 1. The Container Link */
+.logo a {
+    text-decoration: none;
+    font-family: 'Arial Black', sans-serif; /* Thick font similar to the image */
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    /* This targets the word "Kid" directly */
+    color: #FF5E4D; 
+    font-weight: 900;
+}
+
+/* 2. The Icon (Purple Shapes) */
+.logo a i.fa-shapes {
+    color: #9082E6 !important;
+    font-size: 1.1em;
+    margin-right: 5px;
+}
+
+/* 3. The "Joy" Span (Gold/Yellow) */
+.logo a span {
+    color: #C5A059 !important;
+    margin-left: 2px;
+}
+
+/* 4. Adding the Dot (Period) after Joy without changing HTML */
+.logo a span::after {
+    content: ".";
+    color: #C5A059;
+}
+/* 1. Center the logo container itself */
+.logo {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically if needed */
+    width: 100%;             /* Ensures it takes full width to find the center */
+    margin-bottom: 30px;     /* Maintains your spacing */
+}
+
+/* 2. Ensure the link inside is also centered */
+.logo a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;          /* Standard centering fallback */
+}
+    </style>
+</head>
+<body>
+
+    <div class="signup-container">
+        <!-- Left Side Image (Hidden on Mobile) -->
+        <div class="image-side">
+            <div class="overlay"></div>
+            <div class="image-content">
+                <h1>Fueling young imaginations.</h1>
+                <p>Join our community of happy parents and curious kids.</p>
+            </div>
+        </div>
+
+        <!-- Right Side Form -->
+        <div class="form-side">
+            <div class="top-controls">
+                <button id="rtl-toggle" class="control-btn">RTL</button>
+                <button id="theme-toggle" class="control-btn"><i class="fas fa-moon"></i></button>
+            </div>
+
+            <div class="form-wrapper">
+                 <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+
+                <header>
+                    <h2>Create Account</h2>
+                    <p>Enter your details to get started.</p>
+                </header>
+
+                <!-- Social Links (Stacked on Mobile) -->
+                <div class="social-links">
+                    <button class="s-btn" onclick="window.location.href='https://accounts.google.com'"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" width="16"> Google</button>
+                    <button class="s-btn" onclick="window.location.href='https://facebook.com'"><i class="fab fa-facebook" style="color: #1877F2;"></i> Facebook</button>
+                    <button class="s-btn" onclick="window.location.href='https://appleid.apple.com'"><i class="fab fa-apple"></i> Apple</button>
+                </div>
+
+                <div class="divider"><span>or use email</span></div>
+
+                <form id="signupForm">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="John" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="volunteer@rescueheart.org" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="Create password" required>
+                            <i class="fas fa-eye toggle-password" data-target="password"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirm_password" placeholder="Repeat password" required>
+                            <i class="fas fa-eye toggle-password" data-target="confirm_password"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+
+                <p style="margin-top: 20px; font-size: 14px;">
+                    Already have an account? <a href="login.html" class="auth-link">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme & RTL Logic
+        const html = document.getElementById('main-html');
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const isLight = html.getAttribute('data-theme') === 'light';
+            html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+            document.querySelector('#theme-toggle i').className = isLight ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        document.getElementById('rtl-toggle').addEventListener('click', () => {
+            const isLtr = html.getAttribute('dir') === 'ltr';
+            html.setAttribute('dir', isLtr ? 'rtl' : 'ltr');
+        });
+
+        // Password Visibility
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function() {
+                const input = document.getElementById(this.getAttribute('data-target'));
+                input.type = input.type === 'password' ? 'text' : 'password';
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+
+        // Validation
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            if (document.getElementById('password').value !== document.getElementById('confirm_password').value) {
+                e.preventDefault();
+                alert("Passwords do not match!");
+            }
+        });
+    </script>
+</body>
+</html>

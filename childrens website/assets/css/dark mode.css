@@ -1,0 +1,193 @@
+
+/*dark111*/
+/* --- THE PERFECT THEME SYSTEM --- */
+
+/* 1. Light Mode Colors (Default) */
+:root {
+    --bg-body: #fdfdfd;
+    --bg-card: #ffffff;
+    --bg-sidebar: #f8f8f8;
+    --text-main: #152238;    /* Dark Navy */
+    --text-muted: #777777;
+    --border-color: #ececec;
+    --accent: #cda85a;       /* Gold */
+}
+
+/* 2. Dark Mode Colors (Active) */
+body.dark-mode {
+    --bg-body: #121212;      /* Deep Black */
+    --bg-card: #1e1e1e;      /* Dark Grey */
+    --bg-sidebar: #181818;
+    --text-main: #ffffff;    /* Pure White */
+    --text-muted: #aaaaaa;
+    --border-color: #333333;
+}
+
+/* 3. Apply the variables to your existing classes */
+body {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Force visibility on all headers and paragraphs */
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, 
+body.dark-mode h4, body.dark-mode h5, body.dark-mode p, 
+body.dark-mode span, body.dark-mode i, body.dark-mode td {
+    color: var(--text-main) !important;
+}
+
+/* Sidebar & Navbar */
+.sidebar { background-color: var(--bg-sidebar) !important; border-color: var(--border-color) !important; }
+.navbar-custom { background-color: var(--bg-card) !important; border-color: var(--border-color) !important; }
+
+/* Cards & Panels */
+.card-stat, .content-panel, .white-panel {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Search Input Fix */
+.search-wrapper { background-color: rgba(255,255,255,0.05) !important; border: 1px solid var(--border-color); }
+.search-wrapper input { color: var(--text-main) !important; }
+
+/* PRESERVE GOLD BUTTONS (Dark text on gold background for legibility) */
+.login-text, .btn-book-now, .btn-fill-gold, .menu-item.active {
+    background-color: var(--accent) !important;
+    color: #152238 !important; /* Keep navy text on gold background */
+}
+
+.menu-item.active i {
+    color: #152238 !important;
+}
+/* --- THE ULTIMATE VISIBILITY FIX --- */
+
+/* 1. Force the background of the body and main content areas */
+body.dark-mode, 
+body.dark-mode .main-content, 
+body.dark-mode .dashboard-body,
+body.dark-mode .section-padding {
+    background-color: #121212 !important;
+}
+
+/* 2. THE MASTER COLOR SWITCH */
+/* This targets EVERYTHING and turns it white ONLY when dark mode is on */
+body.dark-mode *:not(.login-text, .btn-fill, .menu-item.active, .menu-item.active i) {
+    color: #ffffff !important;
+}
+
+/* 3. Adjust Card surfaces so they are visible against the black background */
+body.dark-mode .cat-card, 
+body.dark-mode .author-item, 
+body.dark-mode .card-stat, 
+body.dark-mode .navbar-custom {
+    background-color: #1e1e1e !important;
+    border-color: #333333 !important;
+}
+
+/* 4. Preserve Gold Accents (keeps navy text on gold for readability) */
+body.dark-mode .login-text, 
+body.dark-mode .menu-item.active,
+body.dark-mode .srv-title span,
+body.dark-mode .section-header h2 span {
+    color: #cda85a !important; /* Keeps the gold color for highlight words */
+}
+
+/* 5. Fix form inputs and search bars */
+body.dark-mode input, 
+body.dark-mode textarea {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid #444 !important;
+}
+/* --- HEADER DARK MODE FIX --- */
+
+/* 1. Target the Header/Navbar specifically */
+body.dark-mode header, 
+body.dark-mode .navbar, 
+body.dark-mode .navbar-custom,
+body.dark-mode .nav-wrapper {
+    background-color: #181818 !important; /* Slightly lighter than body for depth */
+    border-bottom: 1px solid #333333 !important;
+}
+
+/* 2. Force Header Links and Text to White */
+body.dark-mode header a, 
+body.dark-mode .navbar-nav .nav-link,
+body.dark-mode .logo-text,
+body.dark-mode .nav-item {
+    color: #ffffff !important;
+}
+
+/* 3. Ensure the Utility Icons in the header are visible */
+body.dark-mode .utility-icons .icon-btn {
+    color: #ffffff !important;
+}
+
+/* 4. Dropdown menus (if you have them) */
+body.dark-mode .dropdown-menu {
+    background-color: #1e1e1e !important;
+    border: 1px solid #333 !important;
+}
+
+body.dark-mode .dropdown-item {
+    color: #ffffff !important;
+}
+
+body.dark-mode .dropdown-item:hover {
+    background-color: #2a2a2a !important;
+}
+body.dark-mode .navbar-brand img, 
+body.dark-mode .logo img {
+    filter: brightness(0) invert(1);
+}
+body.dark-mode .login-text {
+    color: #ffffff !important;
+}
+/* --- HERO SECTION DARK MODE FIX --- */
+
+/* 1. Ensure Hero Background doesn't clash */
+body.dark-mode .hero-section, 
+body.dark-mode .kj-hero, 
+body.dark-mode .hero-area {
+    background-color: #1a1a1a !important; /* Deep dark grey */
+    position: relative;
+}
+
+/* 2. Add a dark overlay if you are using a background image */
+/* This makes white text pop on top of any hero image */
+body.dark-mode .hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* 60% dark tint */
+    z-index: 1;
+}
+
+/* 3. Force Hero Content to be on top and White */
+body.dark-mode .hero-content, 
+body.dark-mode .hero-text-area {
+    position: relative;
+    z-index: 2; /* Ensures text is above the overlay */
+}
+
+body.dark-mode .hero-section h1, 
+body.dark-mode .hero-section h2, 
+body.dark-mode .hero-section p,
+body.dark-mode .hero-section span:not(.gold-text) {
+    color: #ffffff !important;
+}
+
+/* 4. Keep your Gold accent text visible */
+body.dark-mode .hero-section .gold-text,
+body.dark-mode .hero-section h1 span {
+    color: #cda85a !important;
+}
+
+/* 5. Fix Hero Buttons */
+body.dark-mode .hero-section .btn-main {
+    background-color: #cda85a !important;
+    color: #152238 !important; /* Navy text for readability on gold */
+    border: none;
+}

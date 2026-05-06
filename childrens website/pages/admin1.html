@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RescueHeart Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; overflow: hidden; }
+        .sidebar-active { background-color: #1E3A34; color: white !important; border-radius: 8px; }
+        .forest-green { background-color: #1E3A34; }
+        .gold-button { background-color: #C19A4B; }
+
+        #search-container {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 40px;
+        }
+        #search-container.active {
+            width: 300px;
+            background-color: #f3f4f6;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+        .search-input {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+        #search-container.active .search-input {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        aside {
+            transition: transform 0.3s ease-in-out, margin 0.3s ease-in-out;
+        }
+        .sidebar-hidden {
+            transform: translateX(-100%);
+            margin-left: -16rem;
+        }
+
+        /* Page Toggle Logic */
+        .page-content { display: none; }
+        .page-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --- GLOBAL DARK MODE STYLES --- */
+
+        
+/* Changes the entire page background */
+body.dark, body.dark main { 
+    background-color: #070b14 !important; 
+    transition: background-color 0.3s ease;
+}
+
+/* Changes the Sidebar and Header */
+body.dark aside, 
+body.dark header { 
+    background-color: #020811 !important; 
+    border-color: #0b0c0d !important;
+}
+
+/* Changes all White Cards and Page Content */
+body.dark .bg-white,
+body.dark .page-content > div,
+body.dark .rounded-xl { 
+    background-color: #0e1014 !important; 
+    border-color: #0e1014 !important;
+    color: #f8fafc !important;
+}
+
+/* Updates all text colors for legibility */
+body.dark h1, body.dark h2, body.dark h3, body.dark h4, body.dark p, body.dark span {
+    color: #84abd1 !important;
+}
+
+/* Dims secondary text (like 'Waiting for placement') */
+body.dark .text-gray-400, 
+body.dark .text-gray-500, 
+body.dark .text-slate-800 { 
+    color: #86a7d6 !important; 
+}
+
+/* Updates Table Headers and Dividers */
+body.dark table thead { background-color: #0c101a !important; }
+body.dark .divide-y > * { border-color: #334155 !important; }
+/* Mirror the sidebar position when RTL is active */
+[dir="rtl"] #sidebar {
+    right: 0;
+    left: auto;
+    border-left-width: 1px;
+    border-right-width: 0;
+}
+
+/* Adjust the main content margin */
+[dir="rtl"] main {
+    margin-left: 0;
+    margin-right: 260px; /* Adjust based on your sidebar width */
+}
+
+/* Adjust for mobile (when sidebar is hidden) */
+@media (max-width: 1024px) {
+    [dir="rtl"] main {
+        margin-right: 0;
+    }
+    [dir="rtl"] #sidebar.sidebar-hidden {
+        transform: translateX(100%); /* Slide out to the right */
+    }
+}
+
+/* Flip icons that indicate direction */
+[dir="rtl"] .lucide-chevron-right {
+    transform: rotate(180deg);
+}
+/* Add this to your <style> tag */
+
+/* 1. Default state for all links */
+.nav-link {
+    color: #94a3b8; /* gray-400 */
+    background-color: transparent;
+}
+
+/* 2. Style for when a button is clicked/focused */
+.nav-link:focus {
+    background-color: #1E3A34 !important; /* The Green from image_aa15f2.png */
+    color: white !important;
+    outline: none;
+}
+
+/* 3. Ensure the icon also turns white on focus */
+.nav-link:focus i {
+    color: white !important;
+}
+    </style>
+</head>
+<body class="flex h-screen text-slate-700">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col h-full px-4 py-6 flex-shrink-0 z-20">
+        <div class="flex items-center gap-2 mb-10 px-2">
+            <i data-lucide="heart-handshake" class="text-emerald-700 w-8 h-8"></i>
+            <div class="leading-none">
+                <h1 class="font-bold text-lg tracking-tight">RESCUEHEART</h1>
+                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Animal Welfare</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 space-y-6 overflow-y-auto">
+            <div>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 px-2">My Portal</p>
+                <a href="#" onclick="showPage('overview', this)" class="nav-link sidebar-active flex items-center gap-3 px-3 py-2.5">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span class="text-sm font-semibold">Overview</span>
+                </a>
+                <a href="#" onclick="showPage('animals', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50">
+                    <i data-lucide="dog" class="w-4 h-4"></i>
+                    <span class="text-sm font-semibold">Animal Records</span>
+                </a>
+            </div>
+
+            <div>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 px-2">Resources</p>
+                <a href="#" onclick="showPage('volunteers', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span class="text-sm font-semibold">Volunteer Roster</span>
+                </a>
+                <a href="#" onclick="showPage('supplies', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50">
+                    <i data-lucide="package" class="w-4 h-4"></i>
+                    <span class="text-sm font-semibold">Medical Supplies</span>
+                </a>
+            </div>
+
+            <div>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 px-2">Finances</p>
+                <a href="#" onclick="showPage('donors', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                    <span class="text-sm font-semibold">Donor Database</span>
+                </a>
+                <a href="#" onclick="showPage('reports', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50">
+                    <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                    <span class="text-sm font-semibold">Campaign Reports</span>
+                </a>
+            </div>
+
+            <div>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 px-2">Account</p>
+                <a href="#" onclick="showPage('settings', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span class="text-sm font-semibold">Admin Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="mt-auto border-t border-gray-200 pt-4">
+    <!-- The href="login.html" handles the redirect without any JS -->
+    <a href="login.html" class="flex items-center gap-3 px-3 py-2.5 text-red-500 font-bold text-sm hover:bg-red-50 rounded-lg transition-colors">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        Logout
+    </a>
+</div>
+    </aside>
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        
+        <!-- HEADER -->
+        <header class="h-20 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0 z-10">
+            <div class="flex items-center gap-6">
+                <button id="menu-btn" class="text-slate-600 hover:text-slate-900 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+               
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div id="search-container" class="relative flex items-center h-10 rounded-full cursor-pointer">
+                    <button id="search-btn" class="flex-shrink-0 text-gray-500">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <input type="text" placeholder="Search..." class="search-input bg-transparent border-none outline-none text-sm w-full ml-3 text-slate-700">
+                </div>
+                <button id="rtl-toggle" class="p-2 rounded-lg hover:bg-gray-200 transition-all flex items-center justify-center border border-gray-200">
+    <span id="rtl-text" class="text-xs font-bold text-gray-600 uppercase">RTL</span>
+</button>
+               <button id="dark-mode-toggle" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-all flex items-center justify-center">
+    <i data-lucide="moon" id="theme-icon" class="w-5 h-5 text-gray-500"></i>
+</button>
+                <div class="w-10 h-10 bg-[#1E3A34] text-white rounded-full flex items-center justify-center font-bold text-xs">SJ</div>
+            </div>
+        </header>
+
+        <!-- MAIN SCROLL AREA -->
+        <main class="flex-1 overflow-y-auto p-8 bg-[#F3F4F6]">
+            
+            <!-- PAGE: OVERVIEW (Your original content) -->
+    <div id="page-overview" class="page-content active">
+                <h2 class="text-2xl font-bold mb-6">Over view</h2>
+                <section class="forest-green text-white p-8 rounded-2xl mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Welcome back, Admin Sarah!</h2>
+                    <p class="text-gray-300 text-sm mb-6">Your upcoming shift is on <span class="font-bold text-white">April 12th</span>.</p>
+                </section>
+
+    
+    <!-- Top Stats Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <!-- Pending Intakes -->
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-medium">Pending Intakes</p>
+                <h3 class="text-2xl font-bold mt-1">3</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Waiting for placement</p>
+            <i data-lucide="dog" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-200 w-8 h-8"></i>
+        </div>
+
+        <!-- Shift Coverage -->
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-medium">Shift Coverage</p>
+                <h3 class="text-2xl font-bold mt-1">92%</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Apr 12-18 week</p>
+            <i data-lucide="walking" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-200 w-8 h-8"></i>
+        </div>
+
+        <!-- Urgent Meds -->
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-medium">Urgent Meds Due</p>
+                <h3 class="text-2xl font-bold mt-1 text-red-500">14</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Kittens need boosters</p>
+            <i data-lucide="syringe" class="absolute right-5 top-1/2 -translate-y-1/2 text-red-100 w-8 h-8"></i>
+        </div>
+
+        <!-- Donation Goal -->
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-medium">Donation Goal</p>
+                <h3 class="text-2xl font-bold mt-1 text-slate-800">$12,450</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Of $15,000 goal</p>
+            <i data-lucide="heart" class="absolute right-5 top-1/2 -translate-y-1/2 text-red-200 w-8 h-8"></i>
+        </div>
+    </div>
+
+    <!-- Bottom Row: Table and Capacity -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Upcoming Medical Appointments Table -->
+        <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-gray-100">
+                <h4 class="font-bold text-slate-800 text-sm">Upcoming Medical Appointments</h4>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b border-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-[10px] uppercase font-bold text-gray-400 tracking-wider">Animal</th>
+                            <th class="px-6 py-3 text-[10px] uppercase font-bold text-gray-400 tracking-wider">Procedure</th>
+                            <th class="px-6 py-3 text-[10px] uppercase font-bold text-gray-400 tracking-wider">Time</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm">
+                        <tr>
+                            <td class="px-6 py-4 font-bold text-slate-800">Oliver (Cat)</td>
+                            <td class="px-6 py-4 text-gray-600">Neutering</td>
+                            <td class="px-6 py-4 text-gray-600 font-medium">Tomorrow, 9:00 AM</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-bold text-slate-800">Daisy (Dog)</td>
+                            <td class="px-6 py-4 text-gray-600">DHPP Booster</td>
+                            <td class="px-6 py-4 text-gray-600 font-medium">Apr 14, 2:30 PM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Horizontal scrollbar indicator for mobile -->
+            <div class="h-1 bg-gray-200 mx-5 mb-2 rounded-full lg:hidden">
+                <div class="w-1/2 h-full bg-gray-400 rounded-full"></div>
+            </div>
+        </div>
+
+        <!-- Shelter Capacity Card -->
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between">
+            <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-10">Shelter Capacity</h4>
+            
+            <div class="space-y-6">
+                <!-- Capacity Bar -->
+                <div class="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-[#1E3A34] h-full rounded-full" style="width: 75%"></div>
+                </div>
+                
+                <p class="text-sm font-bold text-slate-800">
+                    75% Full <span class="text-gray-400 font-medium">(45/60 Kennels)</span>
+                </p>
+            </div>
+        </div>
+
+    </div>
+            </div>
+
+            <!-- PAGE: ANIMALS -->
+           <!-- PAGE: ANIMAL RECORDS -->
+<div id="page-animals" class="page-content space-y-6">
+    <h2 class="text-2xl font-bold mb-6">Animal Records</h2>
+    <!-- Top Filter Row -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+        <div class="relative flex-1">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4"></i>
+            <input type="text" placeholder="Search by name, breed, or ID..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+        </div>
+        <div class="flex gap-2">
+            <select class="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white text-gray-600 focus:outline-none">
+                <option>All Species</option>
+                <option>Dogs</option>
+                <option>Cats</option>
+            </select>
+            <button class="bg-[#1E3A34] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-opacity-90 flex items-center gap-2">
+                <i data-lucide="plus" class="w-4 h-4"></i> Add Animal
+            </button>
+        </div>
+    </div>
+
+    <!-- Records Table -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left min-w-[700px]">
+                <thead class="bg-gray-50 border-b border-gray-100">
+                    <tr class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
+                        <th class="px-6 py-4">Animal Details</th>
+                        <th class="px-6 py-4">Species/Breed</th>
+                        <th class="px-6 py-4">Intake Date</th>
+                        <th class="px-6 py-4">Status</th>
+                        <th class="px-6 py-4 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-sm">
+                    <!-- Sample Row 1 -->
+                    <tr class="hover:bg-gray-50/50 transition">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-700 font-bold text-xs">O</div>
+                                <div>
+                                    <p class="font-bold text-slate-800">Oliver</p>
+                                    <p class="text-[11px] text-gray-400">ID: #44021</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">Cat / Domestic Shorthair</td>
+                        <td class="px-6 py-4 text-gray-600">Apr 05, 2026</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 bg-amber-50 text-amber-700 text-[11px] font-bold rounded-full border border-amber-100">Medical Hold</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-400 hover:text-emerald-700"><i data-lucide="more-horizontal" class="w-5 h-5"></i></button>
+                        </td>
+                    </tr>
+                    <!-- Sample Row 2 -->
+                    <tr class="hover:bg-gray-50/50 transition">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold text-xs">D</div>
+                                <div>
+                                    <p class="font-bold text-slate-800">Daisy</p>
+                                    <p class="text-[11px] text-gray-400">ID: #44025</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">Dog / Golden Retriever</td>
+                        <td class="px-6 py-4 text-gray-600">Mar 22, 2026</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-bold rounded-full border border-emerald-100">Available</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-400 hover:text-emerald-700"><i data-lucide="more-horizontal" class="w-5 h-5"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+            <!-- PAGE: VOLUNTEERS -->
+            <!-- PAGE: VOLUNTEER ROSTER -->
+<div id="page-volunteers" class="page-content space-y-6">
+    <h2 class="text-2xl font-bold mb-6">VOLUNTEER ROSTER </h2>
+    <!-- Stats Row for Volunteers -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600">
+                <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Active Today</p>
+                <h3 class="text-xl font-bold">12</h3>
+            </div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600">
+                <i data-lucide="calendar" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Open Shifts</p>
+                <h3 class="text-xl font-bold">4</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="flex flex-col md:flex-row justify-between gap-4">
+        <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4"></i>
+            <input type="text" placeholder="Search volunteers..." class="w-full pl-10 pr-4 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none">
+        </div>
+        <button class="bg-[#1E3A34] text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Add Volunteer
+        </button>
+    </div>
+
+    <!-- Roster Table -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left min-w-[700px]">
+                <thead class="bg-gray-50 border-b border-gray-100">
+                    <tr class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
+                        <th class="px-6 py-4">Volunteer</th>
+                        <th class="px-6 py-4">Role</th>
+                        <th class="px-6 py-4">Current Shift</th>
+                        <th class="px-6 py-4">Status</th>
+                        <th class="px-6 py-4 text-right">Contact</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-sm">
+                    <tr>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center font-bold text-xs">AM</div>
+                                <div>
+                                    <p class="font-bold text-slate-800">Alice Miller</p>
+                                    <p class="text-[11px] text-gray-400">Joined Jan 2024</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">Dog Walker</td>
+                        <td class="px-6 py-4 text-gray-600 font-medium">08:00 AM - 12:00 PM</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-100 uppercase">On Duty</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-400 hover:text-emerald-700 mx-1"><i data-lucide="mail" class="w-4 h-4"></i></button>
+                            <button class="text-gray-400 hover:text-emerald-700 mx-1"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center font-bold text-xs">JR</div>
+                                <div>
+                                    <p class="font-bold text-slate-800">James Reed</p>
+                                    <p class="text-[11px] text-gray-400">Joined Mar 2024</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">Cat Socializer</td>
+                        <td class="px-6 py-4 text-gray-500 italic">Starts at 2:00 PM</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 bg-gray-50 text-gray-500 text-[10px] font-bold rounded-full border border-gray-100 uppercase">Off Duty</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-400 hover:text-emerald-700 mx-1"><i data-lucide="mail" class="w-4 h-4"></i></button>
+                            <button class="text-gray-400 hover:text-emerald-700 mx-1"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+            <!-- PAGE: SUPPLIES -->
+            <!-- PAGE: MEDICAL SUPPLIES -->
+<div id="page-supplies" class="page-content space-y-6">
+    <h2 class="text-2xl font-bold mb-6">Medical Supplies</h2>
+    <!-- Inventory Overview Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Total Items</p>
+                <h3 class="text-2xl font-bold mt-1">142</h3>
+            </div>
+            <p class="text-emerald-600 text-xs font-semibold">Fully Stocked</p>
+            <i data-lucide="package" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-100 w-8 h-8"></i>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Low Stock Alerts</p>
+                <h3 class="text-2xl font-bold mt-1 text-red-500">5</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Reorder soon</p>
+            <i data-lucide="alert-triangle" class="absolute right-5 top-1/2 -translate-y-1/2 text-red-500/10 w-8 h-8"></i>
+        </div>
+    </div>
+
+    <!-- Inventory Toolbar -->
+    <div class="flex flex-col md:flex-row justify-between gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+        <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4"></i>
+            <input type="text" placeholder="Search supplies (e.g. Vaccines, Bandages)..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none">
+        </div>
+        <div class="flex gap-2">
+            <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-200">
+                Export CSV
+            </button>
+            <button class="bg-[#1E3A34] text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                <i data-lucide="plus" class="w-4 h-4"></i> Add Supply
+            </button>
+        </div>
+    </div>
+
+    <!-- Supplies Table -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left min-w-[750px]">
+                <thead class="bg-gray-50 border-b border-gray-100">
+                    <tr class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
+                        <th class="px-6 py-4">Item Name</th>
+                        <th class="px-6 py-4">Category</th>
+                        <th class="px-6 py-4">Quantity</th>
+                        <th class="px-6 py-4">Expiration</th>
+                        <th class="px-6 py-4">Status</th>
+                        <th class="px-6 py-4 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-sm">
+                    <!-- DHPP Vaccines -->
+                    <tr>
+                        <td class="px-6 py-4 font-bold text-slate-800">DHPP Booster (5-in-1)</td>
+                        <td class="px-6 py-4 text-gray-600">Vaccines</td>
+                        <td class="px-6 py-4 text-gray-600">45 units</td>
+                        <td class="px-6 py-4 text-gray-600">Oct 20, 2026</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-100 uppercase">In Stock</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-400 hover:text-emerald-700"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                    <!-- Surgical Gauze -->
+                    <tr>
+                        <td class="px-6 py-4 font-bold text-slate-800">Sterile Gauze Pads (4x4)</td>
+                        <td class="px-6 py-4 text-gray-600">Surgical</td>
+                        <td class="px-6 py-4 text-red-600 font-bold">12 packs</td>
+                        <td class="px-6 py-4 text-gray-600">N/A</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 bg-red-50 text-red-700 text-[10px] font-bold rounded-full border border-red-100 uppercase">Low Stock</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-400 hover:text-emerald-700"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Mobile Swipe Indicator (referenced from image_b50601.png behavior) -->
+        <div class="h-1 bg-gray-100 mx-6 mb-4 rounded-full lg:hidden overflow-hidden">
+            <div class="w-1/3 h-full bg-gray-300 rounded-full"></div>
+        </div>
+    </div>
+</div>
+
+            <!-- PAGE: DONORS -->
+            <!-- PAGE: DONOR DATABASE -->
+<div id="page-donors" class="page-content space-y-6">
+    <h2 class="text-2xl font-bold mb-6">Donor Database</h2>
+    <!-- Donor Insights Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Total Donors</p>
+                <h3 class="text-2xl font-bold mt-1">1,284</h3>
+            </div>
+            <p class="text-emerald-600 text-xs font-semibold">+12% from last month</p>
+            <i data-lucide="users" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-100 w-8 h-8"></i>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Monthly Recurring</p>
+                <h3 class="text-2xl font-bold mt-1">$4,120</h3>
+            </div>
+            <p class="text-gray-400 text-xs">85 active subscribers</p>
+            <i data-lucide="refresh-cw" class="absolute right-5 top-1/2 -translate-y-1/2 text-emerald-500/10 w-8 h-8"></i>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Avg. Donation</p>
+                <h3 class="text-2xl font-bold mt-1">$85.00</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Standard Tier</p>
+            <i data-lucide="trending-up" class="absolute right-5 top-1/2 -translate-y-1/2 text-blue-500/10 w-8 h-8"></i>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">New This Week</p>
+                <h3 class="text-2xl font-bold mt-1 text-emerald-600">18</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Welcome emails sent</p>
+            <i data-lucide="user-plus" class="absolute right-5 top-1/2 -translate-y-1/2 text-emerald-500/10 w-8 h-8"></i>
+        </div>
+    </div>
+
+    <!-- Database Controls -->
+    <div class="flex flex-col md:flex-row justify-between gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+        <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4"></i>
+            <input type="text" placeholder="Search by name, email, or tier..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none">
+        </div>
+        <div class="flex gap-2">
+            <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-200 flex items-center gap-2">
+                <i data-lucide="filter" class="w-4 h-4"></i> Filter
+            </button>
+            <button class="bg-[#1E3A34] text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i> Export
+            </button>
+        </div>
+    </div>
+
+    <!-- Donor Table -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left min-w-[850px]">
+                <thead class="bg-gray-50 border-b border-gray-100">
+                    <tr class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
+                        <th class="px-6 py-4">Donor Name</th>
+                        <th class="px-6 py-4">Status/Tier</th>
+                        <th class="px-6 py-4">Last Gift</th>
+                        <th class="px-6 py-4">Total Contributed</th>
+                        <th class="px-6 py-4">Relationship</th>
+                        <th class="px-6 py-4 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-sm">
+                    <!-- Sample Row 1 -->
+                    <tr>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-indigo-50 text-indigo-700 rounded-full flex items-center justify-center font-bold text-xs">RB</div>
+                                <div>
+                                    <p class="font-bold text-slate-800">Robert Blake</p>
+                                    <p class="text-[11px] text-gray-400">robert.b@email.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-100 uppercase">Platinum Tier</span>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">
+                            <p class="font-medium">$500.00</p>
+                            <p class="text-[11px] text-gray-400">Apr 10, 2026</p>
+                        </td>
+                        <td class="px-6 py-4 font-bold text-slate-800">$12,400.00</td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-1 text-emerald-600">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                <span class="text-xs font-medium">Highly Engaged</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-400 hover:text-[#1E3A34] transition"><i data-lucide="mail" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                    <!-- Sample Row 2 -->
+                    <tr>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-amber-50 text-amber-700 rounded-full flex items-center justify-center font-bold text-xs">SC</div>
+                                <div>
+                                    <p class="font-bold text-slate-800">Sarah Chen</p>
+                                    <p class="text-[11px] text-gray-400">schen_rescue@email.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full border border-blue-100 uppercase">Recurring</span>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">
+                            <p class="font-medium">$25.00</p>
+                            <p class="text-[11px] text-gray-400">Monthly (Apr 01)</p>
+                        </td>
+                        <td class="px-6 py-4 font-bold text-slate-800">$450.00</td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-1 text-gray-500">
+                                <i data-lucide="clock" class="w-4 h-4"></i>
+                                <span class="text-xs font-medium">Standard</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-400 hover:text-[#1E3A34] transition"><i data-lucide="mail" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+            <!-- PAGE: REPORTS -->
+           <!-- PAGE: CAMPAIGN REPORTS -->
+<div id="page-reports" class="page-content space-y-6">
+    <h2 class="text-2xl font-bold mb-6">Campaign Reports</h2>
+    <!-- Campaign Performance Overview -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Total Funds Raised</p>
+                <h3 class="text-2xl font-bold mt-1">$48,250</h3>
+            </div>
+            <p class="text-emerald-600 text-xs font-semibold">↑ 14% vs last QTR</p>
+            <i data-lucide="bar-chart-3" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-100 w-8 h-8"></i>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Active Campaigns</p>
+                <h3 class="text-2xl font-bold mt-1">4</h3>
+            </div>
+            <p class="text-gray-400 text-xs">2 ending this month</p>
+            <i data-lucide="megaphone" class="absolute right-5 top-1/2 -translate-y-1/2 text-blue-500/10 w-8 h-8"></i>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Avg. Gift Size</p>
+                <h3 class="text-2xl font-bold mt-1 text-slate-800">$112</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Based on 430 gifts</p>
+            <i data-lucide="wallet" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-100 w-8 h-8"></i>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative h-32 flex flex-col justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium">Campaign ROI</p>
+                <h3 class="text-2xl font-bold mt-1 text-emerald-600">5.2x</h3>
+            </div>
+            <p class="text-gray-400 text-xs">Efficiency rating: High</p>
+            <i data-lucide="pie-chart" class="absolute right-5 top-1/2 -translate-y-1/2 text-emerald-500/10 w-8 h-8"></i>
+        </div>
+    </div>
+
+    <!-- Active Campaign Progress -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Campaign Progress (Left) -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+            <div class="flex items-center justify-between mb-8">
+                <h4 class="font-bold text-slate-800 text-sm">Spring "Home for Hounds" Drive</h4>
+                <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-100 uppercase tracking-wider">On Track</span>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-gray-500">Progress to Goal</span>
+                    <span class="font-bold text-slate-800">$12,450 / $15,000</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                    <div class="bg-[#1E3A34] h-full rounded-full transition-all duration-1000" style="width: 83%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-50">
+                    <div>
+                        <p class="text-[10px] text-gray-400 uppercase font-bold">Donors</p>
+                        <p class="text-lg font-bold">142</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-gray-400 uppercase font-bold">Days Left</p>
+                        <p class="text-lg font-bold">12</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-gray-400 uppercase font-bold">New Leads</p>
+                        <p class="text-lg font-bold">38</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campaign Breakdown Table (Right) -->
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+            <div class="p-5 border-b border-gray-100">
+                <h4 class="font-bold text-slate-800 text-sm">Revenue by Channel</h4>
+            </div>
+            <div class="flex-1">
+                <table class="w-full text-left">
+                    <tbody class="divide-y divide-gray-50 text-xs">
+                        <tr>
+                            <td class="px-6 py-4 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#1E3A34]"></span> Email Marketing
+                            </td>
+                            <td class="px-6 py-4 font-bold text-right">$8,200</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Social Media
+                            </td>
+                            <td class="px-6 py-4 font-bold text-right">$3,150</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-blue-400"></span> Direct Mail
+                            </td>
+                            <td class="px-6 py-4 font-bold text-right">$1,100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-4 bg-gray-50 border-t border-gray-100">
+                <button class="w-full text-center text-[11px] font-bold text-emerald-700 uppercase tracking-widest hover:underline">
+                    View Full Audit Trail
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- PAGE: SETTINGS -->
+            <!-- PAGE: SETTINGS -->
+<div id="page-settings" class="page-content space-y-6"> 
+    <h2 class="text-2xl font-bold mb-6">Admin Settings</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Column: Profile & Account -->
+        <div class="lg:col-span-1 space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center">
+                <div class="relative w-24 h-24 mx-auto mb-4">
+                    <div class="w-full h-full bg-[#1E3A34] text-white rounded-full flex items-center justify-center text-3xl font-bold">SJ</div>
+                    <button class="absolute bottom-0 right-0 bg-white p-1.5 rounded-full border border-gray-200 shadow-sm text-gray-600 hover:text-emerald-600">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <h3 class="font-bold text-slate-800">Sarah Johnson</h3>
+                <p class="text-xs text-gray-400 font-medium">Senior Administrator</p>
+                <button class="mt-4 w-full py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs font-bold text-gray-600 hover:bg-gray-100 transition">
+                    Edit Profile
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">System Status</h4>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">Cloud Sync</span>
+                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full">ACTIVE</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">Last Backup</span>
+                        <span class="text-xs text-gray-400">2h ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: System Preferences -->
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Security Section -->
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-gray-100 bg-gray-50/50">
+                    <h4 class="font-bold text-slate-800 text-sm">Security & Privacy</h4>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">Two-Factor Authentication</p>
+                            <p class="text-xs text-gray-400">Add an extra layer of security to your account.</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1E3A34]"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="pt-6 border-t border-gray-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">Password</p>
+                            <p class="text-xs text-gray-400">Last changed 3 months ago.</p>
+                        </div>
+                        <button class="text-xs font-bold text-emerald-700 hover:underline uppercase tracking-wider">Update</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-gray-100 bg-gray-50/50">
+                    <h4 class="font-bold text-slate-800 text-sm">Notification Preferences</h4>
+                </div>
+                <div class="p-6 space-y-4">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500" checked>
+                        <span class="text-sm text-gray-600 group-hover:text-slate-800 transition">Email alerts for urgent medical needs</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500" checked>
+                        <span class="text-sm text-gray-600 group-hover:text-slate-800 transition">Daily volunteer roster summary</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                        <span class="text-sm text-gray-600 group-hover:text-slate-800 transition">Donation goal milestone alerts</span>
+                    </label>
+                </div>
+                <div class="p-4 bg-gray-50 border-t border-gray-100 text-right">
+                    <button class="px-6 py-2 bg-[#1E3A34] text-white rounded-lg text-xs font-bold hover:bg-opacity-90 transition">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. Sidebar Toggle
+        const sidebar = document.getElementById('sidebar');
+        const menuBtn = document.getElementById('menu-btn');
+        menuBtn.addEventListener('click', () => sidebar.classList.toggle('sidebar-hidden'));
+
+        // 2. PAGE NAVIGATION LOGIC
+        function showPage(pageId, element) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show target page
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Update Header Title
+            document.getElementById('header-title').innerText = pageId.replace('-', ' ');
+
+            // Update Sidebar UI
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('sidebar-active');
+                link.classList.add('text-gray-500');
+            });
+            element.classList.add('sidebar-active');
+            element.classList.remove('text-gray-500');
+        }
+
+        // 3. Search Toggle Logic
+        const searchContainer = document.getElementById('search-container');
+        const searchBtn = document.getElementById('search-btn');
+        searchBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            searchContainer.classList.toggle('active');
+        });
+        document.addEventListener('click', (e) => {
+            if (!searchContainer.contains(e.target)) searchContainer.classList.remove('active');
+        });
+        // Add this at the very bottom of your script tag
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        // Only trigger on mobile screens (less than 1024px)
+        if (window.innerWidth < 1024) {
+            const sidebar = document.getElementById('sidebar');
+            // This matches the class you use to hide the sidebar
+            sidebar.classList.add('sidebar-hidden'); 
+        }
+    });
+});
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+const themeIcon = document.getElementById('theme-icon');
+
+darkModeToggle.addEventListener('click', () => {
+    // 1. Toggle the 'dark' class on the body
+    document.body.classList.toggle('dark');
+    
+    // 2. Check the current state
+    const isDark = document.body.classList.contains('dark');
+    
+    // 3. Update the icon and colors
+    themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    
+    // 4. Re-render icons to apply the change
+    lucide.createIcons();
+});
+
+// Sidebar auto-close logic when a menu item is clicked
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) {
+            document.getElementById('sidebar').classList.add('sidebar-hidden');
+        }
+    });
+});
+const rtlToggle = document.getElementById('rtl-toggle');
+const htmlTag = document.documentElement; // Or document.body
+
+rtlToggle.addEventListener('click', () => {
+    // 1. Toggle the 'dir' attribute
+    if (htmlTag.getAttribute('dir') === 'rtl') {
+        htmlTag.setAttribute('dir', 'ltr');
+        document.getElementById('rtl-text').innerText = 'RTL';
+    } else {
+        htmlTag.setAttribute('dir', 'rtl');
+        document.getElementById('rtl-text').innerText = 'LTR';
+    }
+
+    // 2. Optional: Auto-close sidebar on mobile
+    if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.add('sidebar-hidden');
+    }
+});
+// Add this at the bottom of your script
+// This handles the visual 'active' state without changing your showPage logic
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', function() {
+        // 1. Find the currently active button and reset it to default grey
+        const currentActive = document.querySelector('.sidebar-active');
+        if (currentActive) {
+            currentActive.classList.remove('sidebar-active', 'bg-[#1E3A34]', 'text-white');
+            currentActive.classList.add('text-gray-400');
+        }
+
+        // 2. Apply the active styles to the button you just clicked
+        this.classList.add('sidebar-active', 'bg-[#1E3A34]', 'text-white');
+        this.classList.remove('text-gray-400');
+    });
+});
+    </script>
+</body>
+</html>

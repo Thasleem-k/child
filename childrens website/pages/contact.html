@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidJoy | Children's Activity Center - Music, Art & Sports</title>
+    <link rel="icon" href="../assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<body>
+
+    <header class="header">
+    <div class="container nav-flex-container">
+        
+        <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Home <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="home1.html">Home-1</a></li>
+                        <li><a href="home2.html">Home-2</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html" class="nav-item">About</a></li>
+                <li><a href="services.html" class="nav-item">Services</a></li>
+                <li><a href="blog.html" class="nav-item">Blog</a></li>
+                <li><a href="contact.html" class="nav-item active">Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Dashboard <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                        <li><a href="user.html">User Dashboard</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+    <div class="utility-icons">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+        
+        <button type="button" class="btn btn-primary" id="rtl-toggle">
+  <span class="ltr-text"> RTL</span>
+  <span class="rtl-text" style="display:none;"> LTR</span>
+</button>
+        <button id="menu-open" class="icon-btn mobile-only-btn" title="Open Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="auth-buttons">
+        <a href="login.html" class="login-text">Login</a>
+        <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+
+    </div>
+</div>
+    </div>
+</header>
+<div id="kj-contact-vault">
+    
+    <section class="contact-hero">
+        <div class="container">
+            <h1 class="hero-title">Let's Start Your <span>Adventure</span></h1>
+            <p class="hero-subtitle">
+                Book a room, plan an event, or check availability. We respond to inquiries within 2 hours.
+            </p>
+        </div>
+    </section>
+
+    <section class="contact-cards-area">
+        <div class="container card-grid">
+            
+            <div class="info-card">
+                <div class="icon-box"><span class="icon">📞</span></div>
+                <label>PHONE</label>
+                <h3>(555) ESC-APES</h3>
+                <p>Sun-Thu 2pm–10pm | Fri-Sat 10am–12am</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon-box"><span class="icon">✉</span></div>
+                <label>EMAIL</label>
+                <h3>hello@vaultescape.com</h3>
+                <p>Response within 2 hours</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon-box"><span class="icon">📍</span></div>
+                <label>VENUE</label>
+                <h3>123 Mystery Lane</h3>
+                <p>New York, NY 10001</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon-box"><span class="icon">🕙</span></div>
+                <label>BEST TIME</label>
+                <h3>Weekends: 10am–VaultEscape</h3>
+                <p>Private bookings only</p>
+            </div>
+
+        </div>
+    </section>
+</div>
+<div id="kj-contact-bottom-portal">
+    <section class="details-section">
+        <div class="container">
+            <div class="split-layout">
+                
+                <div class="form-side">
+                    <span class="top-label">── CONNECT</span>
+                    <h2 class="section-title">Inquiry Form</h2>
+                    <p class="description">Complete the form below to inquire about group bookings or custom events. Individual bookings can be made directly via our <span>Rooms page</span>.</p>
+                    
+                    <form class="inquiry-form">
+                        <div class="row">
+                            <div class="field">
+                                <label>First Name *</label>
+                                <input type="text" placeholder="First Name" required>
+                            </div>
+                            <div class="field">
+                                <label>Last Name *</label>
+                                <input type="text" placeholder="Last Name" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="field">
+                                <label>Email *</label>
+                                <input type="email" placeholder="your@email.com" required>
+                            </div>
+                            <div class="field">
+                                <label>Phone</label>
+                                <input type="tel" placeholder="(555) 000-0000">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Interested Room</label>
+                            <select>
+                                <option>Select a room (optional)</option>
+                                <option>The Vault</option>
+                                <option>Mystery Manor</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Your Message *</label>
+                            <textarea rows="5" placeholder="Tell us about your group size, date, or special occasion..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message →</button>
+                    </form>
+                </div>
+
+                <div id="kj-location-side-portal">
+    <div class="location-container">
+        
+        <span class="section-divider">── FIND US</span>
+        <h2 class="location-title">Our Location</h2>
+        <p class="location-desc">
+            Located in the heart of Midtown Manhattan. Parking is available in the 
+            building garage on floors B1–B3.
+        </p>
+        
+        <div class="map-frame">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.142293761906!2d-73.9877313242405!3d40.758894971387!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1713870000000!5m2!1sen!2sus" 
+                width="100%" 
+                height="250" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <div class="social-connect-area">
+            <span class="section-divider">── FOLLOW US / CONNECT</span>
+            <div class="social-login-pills">
+                <a href="https://accounts.google.com/signin" target="_blank" class="social-pill">Google</a>
+                <a href="https://www.facebook.com/login" target="_blank" class="social-pill">Facebook</a>
+                <a href="https://twitter.com/login" target="_blank" class="social-pill">Twitter</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+</div>
+    <footer class="footer-section">
+    <div class="container footer-grid">
+        
+        <div class="footer-col brand-col">
+            <div class="logo">
+                <a href="home1.html">
+                    <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                </a>
+            </div>
+            <p>Empowering children through creativity and movement. Our centers provide a safe, joyful space for Music, Art, and Sports.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="about.html">About Our Center</a></li>
+                <li><a href="services.html">Activity Programs</a></li>
+                <li><a href="blog.html">Latest News</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parent Portal</h4>
+            <ul class="footer-links">
+                <li><a href="user.html">Member Dashboard</a></li>
+                <li><a href="sign up.html">Register a Child</a></li>
+                <li><a href="login.html">Sign Digital Waiver</a></li>
+                <li><a href="#">Payment History</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p>Get activity ideas and schedule updates in your inbox.</p>
+            <form class="footer-subscribe">
+                <input type="email" placeholder="Email Address">
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 KidJoy Activity Center. All rights reserved.</p>
+            <div class="bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    document.getElementById('rtl-toggle').addEventListener('click', function() {
+    // Toggle the class on the body
+    document.body.classList.toggle('rtl-mode');
+    
+    // Update the 'dir' attribute for accessibility and browser behavior
+    if (document.body.classList.contains('rtl-mode')) {
+        document.documentElement.setAttribute('dir', 'rtl');
+    } else {
+        document.documentElement.setAttribute('dir', 'ltr');
+    }
+});
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const themeBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // 1. Check for saved user preference on load
+    const darkMode = localStorage.getItem('dark-mode');
+    if (darkMode === 'enabled') {
+        body.classList.add('dark-mode');
+        themeBtn.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+    }
+
+    // 2. Toggle Logic
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        
+        const icon = themeBtn.querySelector('i');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('dark-mode', 'enabled');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            localStorage.setItem('dark-mode', 'disabled');
+            icon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+});
+</script>
+ <script>
+    document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        e.preventDefault();
+        
+        if (!document.getElementById('vault-injected-menu')) {
+            const menuHTML = `
+                <div id="vault-injected-menu" class="v-sidebar">
+                     <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+                    <ul class="v-nav">
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Home <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="home1.html">Home 1</a></li>
+                                <li><a href="home2.html">Home 2</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Dashboard <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="admin.html">User </a></li>
+                                <li><a href="user.html">Admin</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="v-footer">
+                        <div class="v-btns">
+                            <a href="login.html" class="v-login">Login</a>
+                            <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+                        </div>
+                        <div class="v-utils">
+                            <button class="v-box" id="v-dark-btn">🌙</button>
+                            <button class="v-box" id="v-rtl-btn">RTL →</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', menuHTML);
+            
+            // --- FIXED LOGIC START ---
+
+            // 1. Dark Mode Toggle (Connects to your main theme-toggle)
+            document.getElementById('v-dark-btn').onclick = () => {
+                document.getElementById('theme-toggle').click();
+            };
+
+            // 2. RTL Toggle (Connects to your main rtl-toggle)
+            document.getElementById('v-rtl-btn').onclick = () => {
+                document.getElementById('rtl-toggle').click();
+            };
+
+            // --- FIXED LOGIC END ---
+
+            document.querySelectorAll('.v-trigger').forEach(btn => {
+                btn.onclick = (event) => {
+                    event.preventDefault();
+                    btn.parentElement.classList.toggle('active');
+                };
+            });
+
+            document.getElementById('v-close-btn').onclick = () => {
+                document.getElementById('vault-injected-menu').classList.remove('open');
+                document.body.style.overflow = 'auto';
+            };
+        }
+
+        const menu = document.getElementById('vault-injected-menu');
+        menu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+});
+</script>
+<script>
+  // This waits for your menu to be injected, then finds the active link
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+      setTimeout(() => {
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
+        const activeLink = document.querySelector(`#vault-injected-menu a[href="${currentPage}"]`);
+        if (activeLink) {
+          activeLink.style.color = "#ff5753";
+          activeLink.style.fontWeight = "bold";
+        }
+      }, 10); // Small delay to ensure the menu is in the DOM
+    }
+  });
+</script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

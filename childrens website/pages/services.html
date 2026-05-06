@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidJoy | Children's Activity Center - Music, Art & Sports</title>
+    <link rel="icon" href="../assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<body>
+
+    <header class="header">
+    <div class="container nav-flex-container">
+        
+        <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Home <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="home1.html">Home-1</a></li>
+                        <li><a href="home2.html">Home-2</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html" class="nav-item">About</a></li>
+                <li><a href="services.html" class="nav-item active">Services</a></li>
+                <li><a href="blog.html" class="nav-item">Blog</a></li>
+                <li><a href="contact.html" class="nav-item">Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-item">Dashboard <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                        <li><a href="user.html">User Dashboard</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+         <div class="nav-right">
+    <div class="utility-icons">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+        
+        <button type="button" class="btn btn-primary" id="rtl-toggle">
+  <span class="ltr-text"> RTL</span>
+  <span class="rtl-text" style="display:none;"> LTR</span>
+</button>
+        <button id="menu-open" class="icon-btn mobile-only-btn" title="Open Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="auth-buttons">
+        <a href="login.html" class="login-text">Login</a>
+        <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+
+    </div>
+</div>
+    </div>
+</header>
+<section class="kj-hero-solid">
+    <div class="container">
+
+
+        <div class="hero-content">
+            <h1 class="kj-hero-title">Our Academy <span>Pillars</span></h1>
+            
+            <p class="kj-hero-subtitle">
+                Specialized programs in Music, Art, and Sports designed to nurture <span>❤</span> 
+                creativity, teamwork, and excellence in every child.
+            </p>
+        </div>
+    </div>
+</section>
+<section class="kj-academy-gallery">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2 style="font-size: 1.5rem; font-weight: 700; color: #333; margin: 0; padding-top: 20px; padding-bottom: 20px;">
+              ACADEMY AMENITIES
+            </h2>
+            <div style="width: 60px; height: 4px; background: #8e44ad; margin: 10px auto; border-radius: 2px;"></div>
+        </div>
+        <div class="gallery-grid">
+            
+            <div class="kj-vault-card">
+                <div class="v-card-img">
+                    <img src="../plugins/images/image16.webp" alt="Creative Arts">
+                </div>
+                <div class="v-card-body">
+                    <h3><span>⚙</span> Creative Arts</h3>
+                    <p>Unleashing imagination through painting, sculpture, and digital design in our curated labs.</p>
+                    <a href="#sessions" class="v-view-link">View Studio <span>→</span></a>
+                </div>
+            </div>
+
+            <div class="kj-vault-card">
+                <div class="v-card-img">
+                    <img src="../plugins/images/image17.webp" alt="Free Play">
+                </div>
+                <div class="v-card-body">
+                    <h3><span>✦</span> Interactive Play</h3>
+                    <p>Building social skills and logical thinking through guided discovery and sensory play zones.</p>
+                    <a href="#sessions" class="v-view-link">View Play Zone <span>→</span></a>
+                </div>
+            </div>
+
+            <div class="kj-vault-card">
+                <div class="v-card-img">
+                    <img src="../plugins/images/image18.webp" alt="Dance Academy">
+                </div>
+                <div class="v-card-body">
+                    <h3><span>❤</span> Dance Academy</h3>
+                    <p>Mastering rhythm and posture through classical ballet, modern hip-hop, and creative movement.</p>
+                    <a href="#sessions" class="v-view-link">View Studio <span>→</span></a>
+                </div>
+            </div>
+
+            <div class="kj-vault-card">
+                <div class="v-card-img">
+                    <img src="../plugins/images/image19.webp" alt="Music Lab">
+                </div>
+                <div class="v-card-body">
+                    <h3><span>◈</span> Music & Vocals</h3>
+                    <p>Instrumental mastery and vocal coaching for young performers in professional acoustic suites.</p>
+                    <a href="#sessions" class="v-view-link">View Lab <span>→</span></a>
+                </div>
+            </div>
+
+            <div class="kj-vault-card">
+                <div class="v-card-img">
+                    <img src="../plugins/images/image20.webp" alt="Sports league">
+                </div>
+                <div class="v-card-body">
+                    <h3><span>✦</span> Junior Sports</h3>
+                    <p>Developing agility, teamwork, and discipline through soccer and gymnastics on high-performance turf.</p>
+                    <a href="#sessions" class="v-view-link">View League <span>→</span></a>
+                </div>
+            </div>
+
+            <div class="kj-vault-card">
+                <div class="v-card-img">
+                    <img src="../plugins/images/image21.webp" alt="Yoga & Mindfulness">
+                </div>
+                <div class="v-card-body">
+                    <h3><span>❤</span> Kids Zen & Yoga</h3>
+                    <p>Nurturing focus and emotional balance through gentle movement, breathing, and mindfulness stories.</p>
+                    <a href="#sessions" class="v-view-link">View Studio <span>→</span></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="srv-pricing-plans gray-bg">
+    <div class="container">
+        <div class="srv-head-tight">
+            <h2 class="srv-title">Flexible <span>Enrollment</span> Plans</h2>
+            <p>Integrated with your Parent Dashboard for seamless management.</p>
+        </div>
+
+        <div class="pricing-flex-row">
+            <div class="price-tier-card">
+                <div class="tier-name">Daily Pass</div>
+                <div class="tier-price">₹499<span>/day</span></div>
+                <ul class="tier-features">
+                    <li><span>✦</span> Single Session Access</li>
+                    <li><span>✦</span> Digital Waiver Required</li>
+                </ul>
+                <button class="tier-btn" onclick="enroll('Daily', 499)">Book Now</button>
+            </div>
+
+            <div class="price-tier-card">
+                <div class="tier-name">Weekly</div>
+                <div class="tier-price">₹1,999<span>/wk</span></div>
+                <ul class="tier-features">
+                    <li><span>⚙</span> 5 Scheduled Sessions</li>
+                    <li><span>⚙</span> Equipment Provided</li>
+                </ul>
+                <button class="tier-btn" onclick="enroll('Weekly', 1999)">Book Now</button>
+            </div>
+
+            <div class="price-tier-card featured">
+                <div class="tier-badge">Best Value</div>
+                <div class="tier-name">Monthly</div>
+                <div class="tier-price">₹5,499<span>/mo</span></div>
+                <ul class="tier-features">
+                    <li><span>❤</span> Unlimited Sessions</li>
+                    <li><span>❤</span> Performance Recitals</li>
+                </ul>
+                <button class="tier-btn" onclick="enroll('Monthly', 5499)">BOOK Now</button>
+            </div>
+
+            <div class="price-tier-card">
+                <div class="tier-name">Yearly</div>
+                <div class="tier-price">₹49,999<span>/yr</span></div>
+                <ul class="tier-features">
+                    <li><span>◈</span> All-Access Mastery</li>
+                    <li><span>◈</span> Assigned Mentor</li>
+                </ul>
+                <button class="tier-btn" onclick="enroll('Yearly', 49999)">BOOK Now</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="srv-dashboard-view">
+    <div class="container dash-split-view">
+        <div class="dash-text-content">
+            <h2 class="srv-title">Live <span>Dashboard</span> View</h2>
+            <p>Manage schedules, sign waivers, and track progress from one secure portal.</p>
+            <div class="dash-list-symbols">
+                <p><span>✦</span> 100% Paperless Enrollment</p>
+                <p><span>✦</span> Real-Time Schedule Sync</p>
+                <p><span>✦</span> Secure Billing History</p>
+            </div>
+        </div>
+        <div class="dash-mockup-content">
+            <div class="mini-calendar">
+                <div class="mc-header">Today's Sessions</div>
+                <div class="mc-row active">
+                    <strong><span>⚙</span> Art Session</strong>
+                    <em>04:30 PM</em>
+                </div>
+                <div class="mc-row">
+                    <strong><span>❤</span> Piano Lab</strong>
+                    <em>05:45 PM</em>
+                </div>
+                <div class="mc-row active">
+                    <strong><span>✦</span> Soccer Drill</strong>
+                    <em>07:00 PM</em>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="srv-mentors-list">
+    <div class="container">
+        <div class="srv-head-tight">
+            <span class="srv-overline">◈ THE GUIDING VOICES ◈</span>
+            <h2 class="srv-title">Expert <span>Mentorship</span></h2>
+        </div>
+        
+        <div class="mentor-flex">
+            <div>
+                <div class="m-avatar">
+                    <img src="../plugins/images/image22.webp" alt="Music Mentor">
+                </div>
+                <div class="m-text">
+                    <h4>Sarah Jenkins</h4>
+                    <p>Director of Music | 12+ Years Experience</p>
+                </div>
+            </div>
+            <div >
+                <div class="m-avatar">
+                    <img src="../plugins/images/image23.webp" alt="Sports Mentor">
+                </div>
+                <div class="m-text">
+                    <h4>David Chen</h4>
+                    <p>Head of Athletics | Safety Certified Coach</p>
+                </div>
+            </div>
+            <div>
+                <div class="m-avatar">
+                    <img src="../plugins/images/image24.webp" alt="Art Mentor">
+                </div>
+                <div class="m-text">
+                    <h4>Elena Rossi </h4>
+                    <p>Fine Arts Lead | Curatorial Specialist</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="srv-standards">
+    <div class="container">
+        <div class="standards-grid">
+            <div>
+                <i class="fas fa-shield-alt"></i>
+                <h5>Safety First</h5>
+                <p>CCTV monitored labs & background-checked staff.</p>
+            </div>
+            <div>
+                <i class="fas fa-user-friends"></i>
+                <h5>Small Batches </h5>
+                <p>1:8 Mentor-to-child ratio for personalized focus.</p>
+            </div>
+            <div>
+                <i class="fas fa-certificate"></i>
+                <h5>Certified Growth </h5>
+                <p>Quarterly progress reports sent to your Dashboard.</p>
+            </div>
+            <div>
+                <i class="fas fa-clock"></i>
+                <h5>Flexible Timing </h5>
+                <p>Evening and weekend slots for busy families.</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <footer class="footer-section">
+    <div class="container footer-grid">
+        
+        <div class="footer-col brand-col">
+            <div class="logo">
+                <a href="home1.html">
+                    <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+                </a>
+            </div>
+            <p>Empowering children through creativity and movement. Our centers provide a safe, joyful space for Music, Art, and Sports.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="about.html">About Our Center</a></li>
+                <li><a href="services.html">Activity Programs</a></li>
+                <li><a href="blog.html">Latest News</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parent Portal</h4>
+            <ul class="footer-links">
+                <li><a href="user.html">Member Dashboard</a></li>
+                <li><a href="sign up.html">Register a Child</a></li>
+                <li><a href="login.html">Sign Digital Waiver</a></li>
+                <li><a href="#">Payment History</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p>Get activity ideas and schedule updates in your inbox.</p>
+            <form class="footer-subscribe">
+                <input type="email" placeholder="Email Address">
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 KidJoy Activity Center. All rights reserved.</p>
+            <div class="bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    document.getElementById('rtl-toggle').addEventListener('click', function() {
+    // Toggle the class on the body
+    document.body.classList.toggle('rtl-mode');
+    
+    // Update the 'dir' attribute for accessibility and browser behavior
+    if (document.body.classList.contains('rtl-mode')) {
+        document.documentElement.setAttribute('dir', 'rtl');
+    } else {
+        document.documentElement.setAttribute('dir', 'ltr');
+    }
+});
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const themeBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // 1. Check for saved user preference on load
+    const darkMode = localStorage.getItem('dark-mode');
+    if (darkMode === 'enabled') {
+        body.classList.add('dark-mode');
+        themeBtn.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+    }
+
+    // 2. Toggle Logic
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        
+        const icon = themeBtn.querySelector('i');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('dark-mode', 'enabled');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            localStorage.setItem('dark-mode', 'disabled');
+            icon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+});
+</script>
+ <script>
+    document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+        e.preventDefault();
+        
+        if (!document.getElementById('vault-injected-menu')) {
+            const menuHTML = `
+                <div id="vault-injected-menu" class="v-sidebar">
+                     <div class="logo">
+    <a href="home1.html">
+        <i class="fas fa-shapes"></i> Kid<span>Joy</span>
+    </a>
+</div>
+                    <ul class="v-nav">
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Home <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="home1.html">Home 1</a></li>
+                                <li><a href="home2.html">Home 2</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li class="v-has-drop">
+                            <a href="#" class="v-trigger">Dashboard <i class="fas fa-chevron-down"></i></a>
+                            <ul class="v-sub">
+                                <li><a href="admin.html">User </a></li>
+                                <li><a href="user.html">Admin</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="v-footer">
+                        <div class="v-btns">
+                            <a href="login.html" class="v-login">Login</a>
+                            <a href="enroll.html" class="nav-enroll-btn">Enroll</a>
+                        </div>
+                        <div class="v-utils">
+                            <button class="v-box" id="v-dark-btn">🌙</button>
+                            <button class="v-box" id="v-rtl-btn">RTL →</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', menuHTML);
+            
+            // --- FIXED LOGIC START ---
+
+            // 1. Dark Mode Toggle (Connects to your main theme-toggle)
+            document.getElementById('v-dark-btn').onclick = () => {
+                document.getElementById('theme-toggle').click();
+            };
+
+            // 2. RTL Toggle (Connects to your main rtl-toggle)
+            document.getElementById('v-rtl-btn').onclick = () => {
+                document.getElementById('rtl-toggle').click();
+            };
+
+            // --- FIXED LOGIC END ---
+
+            document.querySelectorAll('.v-trigger').forEach(btn => {
+                btn.onclick = (event) => {
+                    event.preventDefault();
+                    btn.parentElement.classList.toggle('active');
+                };
+            });
+
+            document.getElementById('v-close-btn').onclick = () => {
+                document.getElementById('vault-injected-menu').classList.remove('open');
+                document.body.style.overflow = 'auto';
+            };
+        }
+
+        const menu = document.getElementById('vault-injected-menu');
+        menu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+});
+</script>
+<script>
+  // This waits for your menu to be injected, then finds the active link
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('fa-bars') || e.target.closest('.fa-bars')) {
+      setTimeout(() => {
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
+        const activeLink = document.querySelector(`#vault-injected-menu a[href="${currentPage}"]`);
+        if (activeLink) {
+          activeLink.style.color = "#ff6b6b";
+          activeLink.style.fontWeight = "bold";
+        }
+      }, 10); // Small delay to ensure the menu is in the DOM
+    }
+  });
+</script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

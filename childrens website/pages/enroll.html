@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Enrollment | KidJoy Academy Portal</title>
+    
+    <!-- Link to your existing main style sheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- FULL SCREEN LAYOUT --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .enrollment-page-container {
+            min-height: 100vh;
+            background-color: #12141d;
+        }
+
+        /* 2. Hero Section - Full Screen Background */
+        .enroll-hero {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: url('../plugins/images/image.webp'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 80px 20px; /* Increased padding for more content */
+            box-sizing: border-box;
+        }
+
+        .enroll-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75); 
+            z-index: 1;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 850px; /* Slightly wider to fit extra info */
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(197, 160, 89, 0.2);
+            color: #c5a059;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .enroll-hero .kj-main-title {
+            font-size: 42px;
+            color: #ef4444 !important;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        
+        .enroll-hero .kj-main-title span {
+            color: #c5a059 !important;
+        }
+
+        /* --- FORM STYLING (WITHOUT CARD) --- */
+        .enroll-form {
+            width: 100%;
+            text-align: left;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+        }
+
+        /* Section Subheaders */
+        .form-section-label {
+            grid-column: span 2;
+            color: #c5a059;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 15px 0 5px 0;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 5px;
+        }
+
+        .input-group label { 
+            font-weight: 600; 
+            font-size: 13px; 
+            color: #ffffff; 
+        }
+
+        .input-group input, 
+        .input-group select,
+        .input-group textarea {
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 14px;
+            backdrop-filter: blur(8px);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .input-group input::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: #6c5ce7;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .kj-btn-enroll {
+            background: #6c5ce7;
+            color: white !important;
+            padding: 16px 0;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 25px;
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        .kj-btn-enroll:hover {
+            background: #5b4cc4;
+            transform: translateY(-2px);
+        }
+
+        select option { background: #1e212d; color: #fff; }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-section-label { grid-column: span 1; }
+            .enroll-hero .kj-main-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body class="enrollment-page-container">
+
+    <div style="position: absolute; top: 30px; left: 30px; z-index: 10;">
+        <a href="home1.html" style="color: rgba(255,255,255,0.7); text-decoration: none; font-weight: 600; font-size: 12px; letter-spacing: 1px;">
+            <i class="fas fa-arrow-left"></i> BACK TO HOME
+        </a>
+    </div>
+
+    <header class="enroll-hero">
+        <div class="hero-content-wrapper">
+            
+            <span class="hero-badge">Enrollment Portal 2026</span>
+            <h1 class="kj-main-title">Join the <span>KidJoy Academy</span></h1>
+
+            <form class="enroll-form" action="#">
+                
+                <div class="form-grid">
+                    <!-- SECTION 1: PARENT -->
+                    <div class="form-section-label">Parental Information</div>
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                    <div class="input-group" style="grid-column: span 2;">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="name@example.com" required>
+                    </div>
+
+                    <!-- SECTION 2: STUDENT -->
+                    <div class="form-section-label">Student Details</div>
+                    <div class="input-group">
+                        <label>Child's Full Name</label>
+                        <input type="text" placeholder="e.g. Alex Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Age / Date of Birth</label>
+                        <input type="text" placeholder="e.g. 7 years old">
+                    </div>
+                    <div class="input-group">
+                        <label>Select Program</label>
+                        <select required>
+                            <option value="" disabled selected>Choose a program</option>
+                            <option>Creative Music Mastery</option>
+                            <option>Visual Arts Explorer</option>
+                            <option>Elite Athletic League</option>
+                            <option>STEM & Tech Wizards</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Skill Level</label>
+                        <select>
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+                    </div>
+
+                    <!-- SECTION 3: ADDITIONAL -->
+                    <div class="form-section-label">Additional Information</div>
+                    <div class="input-group" style="grid-column: span 2;">
+                        <label>Any Medical Conditions or Special Requirements?</label>
+                        <textarea placeholder="Tell us how we can best support your child..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="kj-btn-enroll">Submit Application</button>
+                
+                <p style="text-align: center; color: rgba(255,255,255,0.4); font-size: 11px; margin-top: 20px; letter-spacing: 0.5px;">
+                    <i class="fas fa-shield-alt"></i> YOUR ENROLLMENT IS PROTECTED BY 256-BIT SSL ENCRYPTION
+                </p>
+            </form>
+
+        </div>
+    </header>
+
+</body>
+</html>
